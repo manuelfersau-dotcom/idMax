@@ -18,6 +18,22 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.example.util.IdMaxUpdates.check(this)
+        if (com.google.firebase.FirebaseApp.initializeApp(this) == null) {
+            setContent {
+                androidx.compose.material3.MaterialTheme {
+                    androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { finish() },
+                        title = { androidx.compose.material3.Text("idMax · Configuración pendiente") },
+                        text = { androidx.compose.material3.Text("Esta compilación no incluye Firebase de idMax. Instala una versión configurada para iniciar sesión.") },
+                        confirmButton = { androidx.compose.material3.TextButton(onClick = { finish() }) {
+                            androidx.compose.material3.Text("Cerrar")
+                        } }
+                    )
+                }
+            }
+            return
+        }
         configureAppCheck(this, intent)
         ShipmentReminderManager.ensureChannel(this)
         AppUpdateManager.ensureChannel(this)
