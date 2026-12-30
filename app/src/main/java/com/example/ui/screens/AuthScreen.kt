@@ -418,24 +418,16 @@ private fun AuthWelcomeContent(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Image(
-            painter = painterResource(id = R.drawable.ic_idgital_isotipo),
+            painter = painterResource(id = R.drawable.idmax_mark),
             contentDescription = "idMax",
             contentScale = ContentScale.Fit,
             modifier = Modifier
-                .fillMaxWidth(0.42f)
+                .fillMaxWidth(0.24f)
                 .widthIn(max = 152.dp)
-                .aspectRatio(377f / 150f)
+                .aspectRatio(1f)
         )
 
-        Image(
-            painter = painterResource(id = R.drawable.img_idgital_wordmark),
-            contentDescription = "Identidad Digital Venezolana",
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .fillMaxWidth(0.68f)
-                .widthIn(max = 248.dp)
-                .aspectRatio(336f / 81f)
-        )
+        Text("idMax", fontWeight = FontWeight.Bold, fontSize = 38.sp, color = IdgitalNavy)
 
         Text(
             text = strings.tagline,
