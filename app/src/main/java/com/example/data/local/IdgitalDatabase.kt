@@ -149,10 +149,43 @@ abstract class IdgitalDatabase : RoomDatabase() {
                     IdgitalDatabase::class.java,
                     DATABASE_NAME
                 )
+                    .openHelperFactory(vaultFactory(context))
                     .addMigrations(*ALL_MIGRATIONS)
                     .build()
                     .also { INSTANCE = it }
             }
         }
     }
+}
+
+private fun vaultFactory(context: Context): net.zetetic.database.sqlcipher.SupportOpenHelperFactory {
+    System.loadLibrary("sqlcipher")
+    val alias = "idmax.room.v1"
+    val prefs = context.getSharedPreferences(alias, Context.MODE_PRIVATE)
+    val store = java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+    val cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding")
+    val sealedKey = prefs.getString("wrapped", null)
+    val passphrase = if (sealedKey == null) {
+        check(!context.getDatabasePath("idve_local_vault.db").exists()) { "Falta la clave de idMax" }
+        val generator = javax.crypto.KeyGenerator.getInstance("AES", "AndroidKeyStore")
+        generator.init(android.security.keystore.KeyGenParameterSpec.Builder(alias,
+            android.security.keystore.KeyProperties.PURPOSE_ENCRYPT or
+            android.security.keystore.KeyProperties.PURPOSE_DECRYPT)
+            .setBlockModes("GCM").setEncryptionPaddings("NoPadding").setKeySize(256).build())
+        cipher.init(javax.crypto.Cipher.ENCRYPT_MODE, generator.generateKey())
+        val raw = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val encoded = android.util.Base64.encodeToString(raw, android.util.Base64.NO_WRAP).toByteArray()
+        raw.fill(0)
+        val encrypted = cipher.doFinal(encoded)
+        check(prefs.edit()
+            .putString("wrapped", android.util.Base64.encodeToString(encrypted, 2))
+            .putString("iv", android.util.Base64.encodeToString(cipher.iv, 2)).commit())
+        encoded
+    } else {
+        val iv = android.util.Base64.decode(checkNotNull(prefs.getString("iv", null)), 2)
+        cipher.init(javax.crypto.Cipher.DECRYPT_MODE, checkNotNull(store.getKey(alias, null)),
+            javax.crypto.spec.GCMParameterSpec(128, iv))
+        cipher.doFinal(android.util.Base64.decode(sealedKey, 2))
+    }
+    return net.zetetic.database.sqlcipher.SupportOpenHelperFactory(passphrase)
 }
