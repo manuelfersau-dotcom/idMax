@@ -20,7 +20,7 @@ private val IdgitalLightColorScheme = lightColorScheme(
     onPrimary = IdgitalWhite,
     primaryContainer = Color(0xFFE6ECF7),
     onPrimaryContainer = IdgitalNavy,
-    secondary = IdgitalSlate,
+    secondary = Color(0xFF006D69),
     onSecondary = IdgitalWhite,
     secondaryContainer = SurfaceLightContainerHigh,
     onSecondaryContainer = IdgitalNavy,
@@ -48,7 +48,7 @@ private val IdgitalLightColorScheme = lightColorScheme(
 )
 
 private val IdgitalDarkColorScheme = darkColorScheme(
-    primary = Color(0xFFE2E8F0),
+    primary = Color(0xFF27E4CB),
     onPrimary = IdgitalNavy,
     primaryContainer = Color(0xFF1D325A),
     onPrimaryContainer = Color(0xFFF1F5F9),
