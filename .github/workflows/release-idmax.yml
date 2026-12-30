@@ -1,0 +1,53 @@
+name: idMax APK firmado
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-idmax-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    if: github.ref == 'refs/heads/main' && github.repository == 'manuelfersau-dotcom/idMax'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+      - run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37'
+      - name: Compilar y verificar firma
+        env:
+          CONFIG: ${{ secrets.IDMAX_GOOGLE_SERVICES_BASE64 }}
+          KEYSTORE: ${{ secrets.IDMAX_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.IDMAX_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.IDMAX_KEY_PASSWORD }}
+        run: |
+          set -eu
+          : "${CONFIG:?Falta Firebase}" "${KEYSTORE:?Falta clave}" "${STORE_PASSWORD:?Falta contraseña}" "${KEY_PASSWORD:?Falta contraseña}"
+          export KEYSTORE_PATH="$RUNNER_TEMP/idmax.jks"
+          umask 077
+          trap 'rm -f "$KEYSTORE_PATH" app/google-services.json' EXIT
+          echo "$CONFIG" | base64 -d > app/google-services.json
+          echo "$KEYSTORE" | base64 -d > "$KEYSTORE_PATH"
+          unset KEYSTORE CONFIG
+          jq -e '.client[] | select(.client_info.android_client_info.package_name == "com.fersau.idmax") | .client_info.android_client_info.package_name' app/google-services.json
+          gradle --no-daemon :app:assembleRelease
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs app/build/outputs/apk/release/app-release.apk
+          cp app/build/outputs/apk/release/app-release.apk idMax.apk
+          sha256sum idMax.apk > idMax.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: idMax-release
+          path: |
+            idMax.apk
+            idMax.apk.sha256
