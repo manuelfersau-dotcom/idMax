@@ -9,7 +9,7 @@ enum class ThemeMode {
 
     companion object {
         fun fromRaw(raw: String?): ThemeMode =
-            entries.firstOrNull { it.name == raw } ?: LIGHT
+            entries.firstOrNull { it.name == raw } ?: SYSTEM
     }
 }
 
@@ -120,7 +120,7 @@ data class UserProfile(
     val userId: String = "",
     val displayName: String = "",
     val email: String = "",
-    val themeMode: String = ThemeMode.LIGHT.name,
+    val themeMode: String = ThemeMode.SYSTEM.name,
     val language: String = AppLanguage.ES.name,
     val dynamicColorEnabled: Boolean = false,
     val appLockEnabled: Boolean = true,
