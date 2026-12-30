@@ -51,7 +51,7 @@ object AppUpdateManager {
     private const val DATABASE_NAME = "idve_local_vault.db"
     private const val LOCK_PREFS_NAME = "idve_lock_prefs"
 
-    const val DEFAULT_UPDATE_TITLE_ES = "iDve actualizado"
+    const val DEFAULT_UPDATE_TITLE_ES = "idMax actualizado"
     const val DEFAULT_UPDATE_BODY_ES = "La app ha sido actualizada a la versión más reciente."
 
     private fun prefs(context: Context) =
@@ -66,7 +66,7 @@ object AppUpdateManager {
                     "Actualizaciones de la app",
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
-                    description = "Avisos cuando iDve se actualiza a una nueva versión."
+                    description = "Avisos cuando idMax se actualiza a una nueva versión."
                 }
                 manager.createNotificationChannel(channel)
             }
