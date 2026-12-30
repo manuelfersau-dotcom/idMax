@@ -269,7 +269,7 @@ object ShipmentReminderManager {
         } else {
             CachedShipmentReminder(
                 id = "test_shipment",
-                carrierName = "iDve Encomiendas",
+                carrierName = "idMax Encomiendas",
                 trackingNumber = "RECORDATORIO",
                 description = "Los avisos periódicos para revisar tus guías están activos.",
                 status = ParcelStatus.EN_TRANSITO.name,
