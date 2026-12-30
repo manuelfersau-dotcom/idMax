@@ -2,9 +2,9 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Idgital Official Brand Palette
-val IdgitalNavy = Color(0xFF0A162E)       // Primary: #0A162E (RGB 10, 22, 46)
-val IdgitalNavySoft = Color(0xFF16294D)
+// idMax Brand Palette
+val IdgitalNavy = Color(0xFF081A33)       // Primary: #081A33 (RGB 8, 26, 51)
+val IdgitalNavySoft = Color(0xFF103754)
 val IdgitalNavyDeep = Color(0xFF050B18)
 val IdgitalSlate = Color(0xFF334155)      // Secondary: #334155 (RGB 51, 65, 85)
 val IdgitalSlateLight = Color(0xFF64748B)
@@ -13,7 +13,7 @@ val IdgitalWhite = Color(0xFFFFFFFF)      // Background: #FFFFFF (RGB 255, 255, 
 
 // Neutral Surfaces
 val SurfaceLightBg = Color(0xFFFFFFFF)
-val SurfaceLightContainer = Color(0xFFF4F6FA)
+val SurfaceLightContainer = Color(0xFFEFF7F7)
 val SurfaceLightContainerHigh = Color(0xFFE9EEF5)
 val SurfaceLightOutline = Color(0xFFCBD5E1)
 val SurfaceLightOutlineSubtle = Color(0xFFE2E8F0)
@@ -37,7 +37,7 @@ val AlertCrimson = Color(0xFFDC2626)
 val AlertCrimsonBg = Color(0xFFFEF2F2)
 val AlertCrimsonDarkBg = Color(0xFF7F1D1D)
 
-val AccentIndigo = Color(0xFF3730A3)
+val AccentIndigo = Color(0xFF006D69)
 val AccentGold = Color(0xFFF59E0B)
 
 // Social Share Brand Accents (used strictly on share action chips/badges)
