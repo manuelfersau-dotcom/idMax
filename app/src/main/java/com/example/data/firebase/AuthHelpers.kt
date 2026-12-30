@@ -257,7 +257,8 @@ fun attemptAutoSignIn(
         return
     }
     val clientId = try {
-        context.getString(R.string.default_web_client_id)
+        context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+            .takeIf { it != 0 }?.let { context.getString(it) }.orEmpty()
     } catch (_: Exception) {
         onUnauthenticated()
         return
@@ -391,7 +392,8 @@ fun onGoogleSignInClicked(
         return
     }
     val clientId = try {
-        context.getString(R.string.default_web_client_id)
+        context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+            .takeIf { it != 0 }?.let { context.getString(it) }.orEmpty()
     } catch (_: Exception) {
         onAuthError(
             if (isSpanish) "Configuración de Google Sign-In incompleta (default_web_client_id)."
