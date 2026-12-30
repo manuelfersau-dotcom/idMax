@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.data.firebase.findActivity
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -631,7 +633,7 @@ fun SettingsScreen(
                         )
                         Text("Desarrollado por @webdesing.fersau", color = Color.White)
                         TextButton(onClick = {
-                            com.example.data.firebase.findActivity(context)?.let {
+                            context.findActivity()?.let {
                                 com.example.util.IdMaxUpdates.check(it, manual = true)
                             }
                         }) { Text("Buscar actualizaciones", color = Color(0xFF27E4CB)) }
