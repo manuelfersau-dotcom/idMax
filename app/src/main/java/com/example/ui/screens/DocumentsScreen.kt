@@ -253,6 +253,12 @@ fun DocumentsScreen(
 
     val templates = remember {
         listOf(
+            DocumentTemplate(DocumentCategory.OTRO, "CL · Cédula de identidad", "Registro Civil"),
+            DocumentTemplate(DocumentCategory.LICENCIA, "CL · Licencia de conducir", "Municipalidad"),
+            DocumentTemplate(DocumentCategory.VEHICULO, "CL · Permiso de circulación", "Municipalidad"),
+            DocumentTemplate(DocumentCategory.VEHICULO, "CL · SOAP", "Aseguradora"),
+            DocumentTemplate(DocumentCategory.VEHICULO, "CL · Revisión técnica", "Planta de revisión técnica"),
+            DocumentTemplate(DocumentCategory.OTRO, "CL · Residencia", "Servicio Nacional de Migraciones"),
             DocumentTemplate(DocumentCategory.RIF, "Registro de Información Fiscal", "SENIAT"),
             DocumentTemplate(DocumentCategory.CEDULA, "Cédula de Identidad", "SAIME"),
             DocumentTemplate(DocumentCategory.IVSS, "Cuenta Individual", "IVSS"),
