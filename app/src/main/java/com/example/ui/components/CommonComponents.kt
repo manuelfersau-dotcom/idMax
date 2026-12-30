@@ -154,20 +154,19 @@ fun IdgitalIsotipo(
 ) {
     Surface(
         modifier = modifier
-            .width(size * 1.48f)
-            .height(size * 0.78f),
+            .width(size).height(size),
         shape = RoundedCornerShape(size * 0.24f),
         color = Color.White,
         shadowElevation = 4.dp,
         border = BorderStroke(1.dp, Color(0xFFE2E8F0))
     ) {
         Image(
-            painter = painterResource(id = R.drawable.ic_idgital_isotipo),
-            contentDescription = "iDve",
+            painter = painterResource(id = R.drawable.idmax_mark),
+            contentDescription = "idMax",
             contentScale = ContentScale.Fit,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = size * 0.14f, vertical = size * 0.10f)
+                
         )
     }
 }
@@ -187,32 +186,8 @@ fun IdgitalBrandHeader(
     ) {
         IdgitalIsotipo(size = isotipoSize)
 
-        if (onDarkBackground) {
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = Color.White,
-                shadowElevation = 4.dp
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.img_idgital_wordmark),
-                    contentDescription = "Identidad Digital Venezolana",
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .padding(horizontal = 20.dp, vertical = 12.dp)
-                        .width(236.dp)
-                        .height(57.dp)
-                )
-            }
-        } else {
-            Image(
-                painter = painterResource(id = R.drawable.img_idgital_wordmark),
-                contentDescription = "Identidad Digital Venezolana",
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxWidth(0.84f)
-                    .height(74.dp)
-            )
-        }
+        Text("idMax", style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold, color = if (onDarkBackground) Color(0xFF27E4CB) else IdgitalNavy)
 
         if (showSubtitle) {
             Text(
