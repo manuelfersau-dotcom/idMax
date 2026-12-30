@@ -419,7 +419,7 @@ private fun AuthWelcomeContent(
     ) {
         Image(
             painter = painterResource(id = R.drawable.ic_idgital_isotipo),
-            contentDescription = "iDve",
+            contentDescription = "idMax",
             contentScale = ContentScale.Fit,
             modifier = Modifier
                 .fillMaxWidth(0.42f)
