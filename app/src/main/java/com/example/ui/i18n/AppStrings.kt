@@ -420,7 +420,7 @@ val AppStrings.emailSignInNotEnabledError get() = auth.emailSignInNotEnabledErro
 
 val SpanishStrings = AppStrings(
     appName = "idMax",
-    tagline = "Billetera de Documentos y Pagos Rápidos",
+    tagline = "Tu identidad, siempre contigo.",
     navHome = "Inicio",
     navDocuments = "Documentos",
     navPayments = "Pagos",
@@ -767,7 +767,7 @@ val SpanishStrings = AppStrings(
 
 val EnglishStrings = AppStrings(
     appName = "idMax",
-    tagline = "Document Wallet & Fast Payments",
+    tagline = "Your identity, always with you.",
     navHome = "Home",
     navDocuments = "Documents",
     navPayments = "Payments",
