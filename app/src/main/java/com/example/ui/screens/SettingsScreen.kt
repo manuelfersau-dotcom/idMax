@@ -629,6 +629,12 @@ fun SettingsScreen(
                             color = Color.White.copy(alpha = 0.8f),
                             modifier = Modifier.testTag("settings_version_label")
                         )
+                        Text("Desarrollado por @webdesing.fersau", color = Color.White)
+                        TextButton(onClick = {
+                            com.example.data.firebase.findActivity(context)?.let {
+                                com.example.util.IdMaxUpdates.check(it, manual = true)
+                            }
+                        }) { Text("Buscar actualizaciones", color = Color(0xFF27E4CB)) }
                         Text(
                             text = strings.privacySummary,
                             style = MaterialTheme.typography.bodySmall,
