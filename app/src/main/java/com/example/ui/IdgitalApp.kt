@@ -139,7 +139,7 @@ fun IdgitalApp(
 
     val session = activeSession
     if (session == null) {
-        IdgitalTheme(themeMode = ThemeMode.LIGHT, dynamicColor = false) {
+        IdgitalTheme(themeMode = ThemeMode.SYSTEM, dynamicColor = false) {
             CompositionLocalProvider(LocalAppStrings provides AppLanguage.ES.strings()) {
                 AuthScreen(
                     onAuthSuccess = {
@@ -228,7 +228,7 @@ private fun AuthenticatedIdgitalShell(
     val pendingCalcConcept by viewModel.pendingCalcConcept.collectAsStateWithLifecycle()
 
     val effectiveRates = remember(bcvRatesRaw, profile) { viewModel.effectiveRates(profile) }
-    val activeTheme = profile?.parsedThemeMode ?: ThemeMode.LIGHT
+    val activeTheme = profile?.parsedThemeMode ?: ThemeMode.SYSTEM
     val activeLanguage = profile?.parsedLanguage ?: AppLanguage.ES
     val dynamicColor = profile?.dynamicColorEnabled ?: false
     val strings = activeLanguage.strings()
